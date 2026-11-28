@@ -1,6 +1,6 @@
 {
   "name": "@social2api-dev/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Social2API client and budgeted Chinese social monitoring reports",
   "type": "module",
   "engines": {"node": ">=22.13"},

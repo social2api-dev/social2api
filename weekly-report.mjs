@@ -167,9 +167,12 @@ export function buildWeeklyReport(snapshot, previousSnapshot, { allowPartial = f
     const old = previous?.entries[task];
     const comparableInputs = isComparable(task, entry, old);
     const comparableProvider = old && sharedProvider(entry, old);
-    const summary = summaries[task](entry, comparableInputs && comparableProvider ? old : null);
     const window = period(entry.request);
-    const warnings = Array.isArray(entry.result.warnings) ? entry.result.warnings.filter((warning) => typeof warning === "string") : [];
+    const warningStrings = (result) => Array.isArray(result?.warnings) ? result.warnings.filter((warning) => typeof warning === "string" && warning.trim()) : [];
+    const warnings = warningStrings(entry.result);
+    const oldWarnings = allowPartial && entry.result.mode === "live" ? warningStrings(old?.result) : [];
+    const incomplete = allowPartial && entry.result.mode === "live" && (warnings.length > 0 || oldWarnings.length > 0);
+    const summary = summaries[task](entry, comparableInputs && comparableProvider && !incomplete ? old : null);
     return {
       platform: weeklyReportTasks[task],
       window: window ? `${window.since} 至 ${window.until}` : "材料未记录请求日期",
@@ -177,7 +180,8 @@ export function buildWeeklyReport(snapshot, previousSnapshot, { allowPartial = f
       comparison: summary.comparison,
       provider: typeof entry.result.provider === "string" && entry.result.provider.trim() || "材料未标明",
       attempts: entry.result.requestCount,
-      warnings: [...warnings, ...summary.notes,
+      warnings: [...warnings, ...oldWarnings.map((warning) => "上期：" + warning), ...summary.notes,
+        ...(old && incomplete ? ["一项或两项取数带有覆盖提醒，已跳过该平台的自动差分。"] : []),
         ...(old && !comparableInputs ? ["对照需要相同筛选、内容上限和实时请求预算，以及不重叠的等长日期窗口。"] : []),
         ...(old && !comparableProvider ? ["两期取数来源不同，或材料未标明来源。"] : []),
       ].join("；"),

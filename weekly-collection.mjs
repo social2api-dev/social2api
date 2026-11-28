@@ -99,7 +99,7 @@ export async function collectWeekly(plan, run) {
       continue;
     }
     snapshots[period].entries[request.task] = { request, result: data };
-    const warnings = (data.warnings ?? []).filter((warning) => plan.mode !== 'demo' || warning !== '这些是合成样例，供查看字段格式和测试导出。');
+    const warnings = Array.isArray(data.warnings) ? data.warnings.filter((warning) => plan.mode !== 'demo' || warning !== '这些是合成样例，供查看字段格式和测试导出。') : [];
     Object.assign(entry, { status: warnings.length ? 'partial' : 'ok', rows: data.rows.length });
   }
   const report = buildWeeklyReport(snapshots.current, snapshots.previous, { allowPartial: true, mode: plan.mode });

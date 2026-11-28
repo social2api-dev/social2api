@@ -7,7 +7,7 @@ Search REDnote notes, read Douyin keyword index trends, and collect public WeCha
 Node.js 22.13 or later
 
 ```sh
-npm install https://github.com/social2api-dev/social2api/releases/download/v0.1.0/social2api-dev-sdk-0.1.0.tgz
+npm install https://github.com/social2api-dev/social2api/releases/download/v0.1.1/social2api-dev-sdk-0.1.1.tgz
 ```
 
 Python 3.10 or later
