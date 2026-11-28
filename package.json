@@ -1,0 +1,11 @@
+{
+  "name": "@social2api-dev/sdk",
+  "version": "0.1.0",
+  "description": "Social2API client and budgeted Chinese social monitoring reports",
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "exports": {"types": "./index.d.ts", "default": "./index.mjs"},
+  "bin": {"social2api-weekly": "./cli.mjs"},
+  "files": ["index.mjs", "index.d.ts", "cli.mjs", "weekly-collection.mjs", "weekly-report.mjs", "result-csv.mjs"],
+  "repository": "https://github.com/social2api-dev/social2api"
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "mode": "live",
+  "status": "partial",
+  "observedAt": "2026-11-28T08:31:59.145Z",
+  "timezone": "Asia/Shanghai",
+  "transport": "Social2API hosted-task code exercised against configured production SocialToAI upstream in a controlled run",
+  "keyword": "城市骑行",
+  "periods": {
+    "previous": {
+      "since": "2026-11-14",
+      "until": "2026-11-20"
+    },
+    "current": {
+      "since": "2026-11-21",
+      "until": "2026-11-27"
+    }
+  },
+  "maxRequests": 16,
+  "totalReserved": 16,
+  "requestCount": 12,
+  "unknownRequestCounts": 0,
+  "attempts": [
+    {
+      "period": "previous",
+      "task": "rednote",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:30:40.299Z",
+      "budget": 3,
+      "httpStatus": 200,
+      "status": "partial",
+      "returnedRows": 0,
+      "requestCount": 3,
+      "provider": "SocialToAI",
+      "warnings": [
+        "SocialToAI 提示本次返回的数据可能不完整。",
+        "小红书笔记的后续页面未完成，已保留已获取的结果。"
+      ]
+    },
+    {
+      "period": "previous",
+      "task": "douyin",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:31:14.590Z",
+      "budget": 1,
+      "httpStatus": 200,
+      "status": "ok",
+      "returnedRows": 7,
+      "requestCount": 1,
+      "provider": "SocialToAI",
+      "warnings": []
+    },
+    {
+      "period": "previous",
+      "task": "channels",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:31:16.466Z",
+      "budget": 4,
+      "httpStatus": 200,
+      "status": "partial",
+      "returnedRows": 0,
+      "requestCount": 4,
+      "provider": "SocialToAI",
+      "warnings": [
+        "视频号作品的后续页面未完成，已保留已获取的结果。"
+      ]
+    },
+    {
+      "period": "current",
+      "task": "rednote",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:31:29.539Z",
+      "budget": 3,
+      "httpStatus": 200,
+      "status": "ok",
+      "returnedRows": 2,
+      "requestCount": 1,
+      "provider": "SocialToAI",
+      "warnings": []
+    },
+    {
+      "period": "current",
+      "task": "douyin",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:31:57.316Z",
+      "budget": 1,
+      "httpStatus": 200,
+      "status": "ok",
+      "returnedRows": 7,
+      "requestCount": 1,
+      "provider": "SocialToAI",
+      "warnings": []
+    },
+    {
+      "period": "current",
+      "task": "channels",
+      "source": "/api/run",
+      "observedAt": "2026-11-28T08:31:59.145Z",
+      "budget": 4,
+      "httpStatus": 200,
+      "status": "ok",
+      "returnedRows": 1,
+      "requestCount": 2,
+      "provider": "SocialToAI",
+      "warnings": []
+    }
+  ],
+  "coverage": {
+    "rednote": {
+      "previousRows": 0,
+      "currentRows": 2,
+      "currentPublicNoteUrls": [
+        "https://www.xiaohongshu.com/discovery/item/6b082ba500000000260265e8",
+        "https://www.xiaohongshu.com/discovery/item/6b09a291000000002b02b915"
+      ]
+    },
+    "douyin": {
+      "source": "https://trendinsight.oceanengine.com/",
+      "previous": [
+        {
+          "date": "2026-11-14",
+          "searchIndex": 1408
+        },
+        {
+          "date": "2026-11-15",
+          "searchIndex": 1469
+        },
+        {
+          "date": "2026-11-16",
+          "searchIndex": 1328
+        },
+        {
+          "date": "2026-11-17",
+          "searchIndex": 1166
+        },
+        {
+          "date": "2026-11-18",
+          "searchIndex": 1199
+        },
+        {
+          "date": "2026-11-19",
+          "searchIndex": 1100
+        },
+        {
+          "date": "2026-11-20",
+          "searchIndex": 943
+        }
+      ],
+      "current": [
+        {
+          "date": "2026-11-21",
+          "searchIndex": 995
+        },
+        {
+          "date": "2026-11-22",
+          "searchIndex": 1152
+        },
+        {
+          "date": "2026-11-23",
+          "searchIndex": 1040
+        },
+        {
+          "date": "2026-11-24",
+          "searchIndex": 1098
+        },
+        {
+          "date": "2026-11-25",
+          "searchIndex": 583
+        },
+        {
+          "date": "2026-11-26",
+          "searchIndex": 678
+        },
+        {
+          "date": "2026-11-27",
+          "searchIndex": 1419
+        }
+      ]
+    },
+    "channels": {
+      "sourceAccount": "https://weixin.qq.com/sph/ABgJVPnSSu",
+      "previousRows": 0,
+      "currentRows": 1,
+      "currentRowsWithDirectVideoUrl": 0
+    }
+  },
+  "redaction": "Only request metadata, coverage, public note URLs without query tokens, and daily aggregate search-index values are included. Account names, titles, creator identifiers, comments, private response fields, and query tokens are omitted."
+}
